@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /portfolio-v2/
+Sitemap: https://alibekatahanov.xyz/sitemap.xml

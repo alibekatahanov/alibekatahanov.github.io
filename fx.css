@@ -1,0 +1,77 @@
+/* ==========================================================================
+   PROVE: dark mode, cursore, animazioni allo scorrimento.
+   Tutto qui e in fx.js: per toglierle basta eliminare i due file
+   e le righe che li caricano nelle pagine HTML.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Dark mode (classe "dark" su <html>, ricordata dal browser)
+   -------------------------------------------------------------------------- */
+html.dark { --ink: #f2f2f0; --grey: #7a7a7a; --line: #f2f2f0; color-scheme: dark; }
+html.dark body, html.dark .header, html.dark .footer { background: #0d0d0d; }
+html.dark .thumb, html.dark .card__img, html.dark .gallery img, html.dark .gallery video { background: #1c1c1c; }
+html.dark .services ol, html.dark .service { border-color: #4a4a4a; }
+html.theme-anim body, html.theme-anim .header, html.theme-anim .footer,
+html.theme-anim .header__in, html.theme-anim .footer__in {
+  transition: background-color .5s var(--ease), color .5s var(--ease), border-color .5s var(--ease);
+}
+
+/* bottone al centro dell'header: cerchio diviso a metà */
+.header__in { position: relative; }
+.theme-btn {
+  position: absolute; left: 50%; top: 50%;
+  width: .38em; height: .38em; margin: -.25em 0 0 -.19em;
+  padding: 0; line-height: 0;
+}
+.footer .theme-btn { width: .85em; height: .85em; margin: -.425em 0 0 -.425em; }
+.theme-btn svg { width: 100%; height: 100%; transition: transform .7s var(--ease); }
+html.dark .theme-btn svg { transform: rotate(180deg); }
+.theme-btn::after { content: ""; position: absolute; inset: -14px; }   /* area cliccabile più grande dell'icona, per il telefono */
+
+/* --------------------------------------------------------------------------
+   Cursore: un cerchio pieno che segue il mouse (solo con mouse, non su telefono)
+   -------------------------------------------------------------------------- */
+html.fx-cursor, html.fx-cursor * { cursor: none !important; }
+.cursor {
+  position: fixed; left: 0; top: 0; z-index: 100;
+  width: 0; height: 0; pointer-events: none;
+}
+.cursor__dot {
+  position: absolute; left: 0; top: 0;
+  width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%;
+  background: #000;
+  transition: width .45s var(--ease), height .45s var(--ease), margin .45s var(--ease),
+              opacity .3s;
+}
+.cursor.is-hidden .cursor__dot { opacity: 0; }
+html.dark .cursor__dot { background: #fff; }   /* in dark mode bianco, altrimenti non si vedrebbe */
+
+/* sopra testi, link e immagini il cerchio cresce un poco */
+.cursor.on-text .cursor__dot, .cursor.on-media .cursor__dot { width: 20px; height: 20px; margin: -10px 0 0 -10px; }
+.cursor.on-link .cursor__dot { width: 24px; height: 24px; margin: -12px 0 0 -12px; }
+.cursor.on-down .cursor__dot { transform: scale(.85); }
+
+
+/* --------------------------------------------------------------------------
+   Scorrimento: testi e blocchi entrano salendo piano, le immagini si muovono
+   un poco dentro la loro cornice (parallasse)
+   -------------------------------------------------------------------------- */
+.fx-reveal {
+  opacity: 0; transform: translate3d(0, 34px, 0);
+  transition: opacity 1.1s var(--ease), transform 1.3s var(--ease);
+  transition-delay: var(--delay, 0s);
+}
+.fx-reveal.is-in { opacity: 1; transform: none; }
+
+/* l'immagine è un po' più grande della cornice e scorre al suo interno */
+.fx-par { scale: 1.14; translate: 0 var(--py, 0); will-change: translate; }
+/* titoli che scorrono a una velocità leggermente diversa */
+.fx-drift { translate: 0 var(--py, 0); will-change: translate; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-reveal { opacity: 1; transform: none; transition: none; }
+  .fx-par { scale: 1; translate: none; }
+  .fx-drift { translate: none; }
+}
+.gallery .wide, .fx-box { overflow: hidden; }
+.fx-box { height: 100%; }

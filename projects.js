@@ -40,7 +40,9 @@ window.PROJECTS = [
                       },
                       {
                           "type":  "video",
-                          "src":  "img/waso/05.mp4"
+                          "src":  "img/waso/05.mp4",
+                          "w":  1600,
+                          "h":  900
                       },
                       {
                           "type":  "image",
@@ -56,7 +58,9 @@ window.PROJECTS = [
                       },
                       {
                           "type":  "video",
-                          "src":  "img/waso/09.mp4"
+                          "src":  "img/waso/09.mp4",
+                          "w":  1600,
+                          "h":  900
                       },
                       {
                           "type":  "image",
@@ -409,8 +413,8 @@ window.PROJECTS = [
                       {
                           "type":  "image",
                           "src":  "img/almanshiyah-market/01.webp",
-                          "w":  160,
-                          "h":  56
+                          "w":  1184,
+                          "h":  1336
                       },
                       {
                           "type":  "image",
@@ -433,26 +437,26 @@ window.PROJECTS = [
                       {
                           "type":  "image",
                           "src":  "img/almanshiyah-market/05.webp",
-                          "w":  220,
-                          "h":  252
+                          "w":  1500,
+                          "h":  764
                       },
                       {
                           "type":  "image",
                           "src":  "img/almanshiyah-market/06.webp",
-                          "w":  35,
-                          "h":  228
+                          "w":  1571,
+                          "h":  1252
                       },
                       {
                           "type":  "image",
                           "src":  "img/almanshiyah-market/07.webp",
-                          "w":  220,
-                          "h":  36
+                          "w":  1500,
+                          "h":  1060
                       },
                       {
                           "type":  "image",
                           "src":  "img/almanshiyah-market/08.webp",
-                          "w":  196,
-                          "h":  230
+                          "w":  2500,
+                          "h":  1766
                       },
                       {
                           "type":  "image",
@@ -488,27 +492,39 @@ window.PROJECTS = [
         "media":  [
                       {
                           "type":  "video",
-                          "src":  "img/visual-diary/01.mp4"
+                          "src":  "img/visual-diary/01.mp4",
+                          "w":  1080,
+                          "h":  1080
                       },
                       {
                           "type":  "video",
-                          "src":  "img/visual-diary/02.mp4"
+                          "src":  "img/visual-diary/02.mp4",
+                          "w":  1600,
+                          "h":  900
                       },
                       {
                           "type":  "video",
-                          "src":  "img/visual-diary/03.mp4"
+                          "src":  "img/visual-diary/03.mp4",
+                          "w":  1080,
+                          "h":  1080
                       },
                       {
                           "type":  "video",
-                          "src":  "img/visual-diary/04.mp4"
+                          "src":  "img/visual-diary/04.mp4",
+                          "w":  1080,
+                          "h":  1080
                       },
                       {
                           "type":  "video",
-                          "src":  "img/visual-diary/05.mp4"
+                          "src":  "img/visual-diary/05.mp4",
+                          "w":  1080,
+                          "h":  1080
                       },
                       {
                           "type":  "video",
-                          "src":  "img/visual-diary/06.mp4"
+                          "src":  "img/visual-diary/06.mp4",
+                          "w":  960,
+                          "h":  960
                       },
                       {
                           "type":  "image",
