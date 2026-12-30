@@ -45,7 +45,7 @@ const DATA = Object.fromEntries((window.PROJECTS || []).map(p => [p.media[0].src
 const projects = LIST.filter(item => item.slug && DATA[item.slug]).map(item => {
   const p = DATA[item.slug];
   const images = p.media.filter(m => m.type === "image" && ratio(m) > 0.6 && ratio(m) < 1.9);
-  return { ...item, data: p, cover: images[0], second: images[1] || images[0], href: `project.html?p=${item.slug}` };
+  return { ...item, data: p, cover: images[0], second: images[1] || images[0], href: `${item.slug}.html` };
 });
 
 /* ==========================================================================
@@ -198,7 +198,7 @@ document.querySelectorAll("[data-contact]").forEach(initContact);
 if (location.hash === "#contact") requestAnimationFrame(() => document.getElementById("contact")?.scrollIntoView());
 
 /* ==========================================================================
-   PROGETTO: una pagina per ogni progetto (project.html?p=cartella)
+   PROGETTO: una pagina per ogni progetto (waso.html, fiamma.html..., scritte da tools/pages.js)
    Scheda, titolo e testo da projects.js. La galleria si compone da sola in base
    alle proporzioni delle immagini, alternando una riga grande e un gruppo:
      A  una orizzontale a tutta larghezza, tagliata 2:1 (le panoramiche restano intere)
@@ -234,54 +234,67 @@ function autoLayout(media) {
   return rows;
 }
 
-function initProject() {
-  const p = projects.find(x => x.slug === new URLSearchParams(location.search).get("p")) || projects[0];
-  const d = p.data;
-  document.title = `${p.name} — Alibek Atahanov`;
-  document.querySelector("[data-right]").textContent = p.name;
+// Il contenuto della pagina progetto, come testo HTML. Lo usa tools/pages.js per scrivere
+// una pagina vera per ogni progetto (waso.html, fiamma.html...), leggibile da Google e
+// con la sua anteprima quando si condivide il link.
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
+function projectHTML(p) {
+  const d = p.data;
   const meta = Object.entries(p.meta || d.meta).filter(([k]) => !(p.hideMeta || []).includes(k));
-  document.querySelector(".facts").innerHTML = meta.map(([k, v]) => `<li><span>${k}</span><span>${v}</span></li>`).join("");
-  document.querySelector(".p-title").innerHTML = p.title || d.sub;
+  const facts = meta.map(([k, v]) => `<li><span>${k}</span><span>${v}</span></li>`).join("");
 
   const tag = m => m.type === "video" || m.src.endsWith(".mp4")
     ? `<video src="${m.src}" autoplay muted loop playsinline preload="metadata"></video>`
-    : `<img src="${m.src}" alt="${p.name}" loading="lazy" decoding="async">`;
-  const gallery = document.querySelector(".gallery");
+    : `<img src="${m.src}" alt="${esc(p.name)}" loading="lazy" decoding="async"${m.w && m.h ? ` width="${m.w}" height="${m.h}"` : ""}>`;
+  const TEXT2 = "<!--text2-->";
+  let rows;
   if (p.layout) {
     const dir = `img/${p.slug}/`;
-    gallery.innerHTML = p.layout.map(([kind, ...files]) => kind === "text"
-      ? `<p class="p-text" data-text2></p>`
-      : `<div class="${kind}">${files.map(f => tag({ src: dir + f })).join("")}</div>`).join("");
+    const size = Object.fromEntries(d.media.map(m => [m.src, m]));
+    rows = p.layout.map(([kind, ...files]) => kind === "text"
+      ? TEXT2
+      : `<div class="${kind}">${files.map(f => tag(size[dir + f] || { src: dir + f })).join("")}</div>`);
   } else {
-    gallery.innerHTML = autoLayout(d.media).map(row => {
-      if (row.kind === "text") return `<p class="p-text" data-text2></p>`;
+    rows = autoLayout(d.media).map(row => {
+      if (row.kind === "text") return TEXT2;
       const style = row.kind === "pano" ? ` style="aspect-ratio:${row.ratio.toFixed(3)}"` : "";
       const cell = m => row.kind === "g-j"
         ? `<div class="cell" style="flex:${(m.w / m.h).toFixed(3)} 1 0;aspect-ratio:${(m.w / m.h).toFixed(3)}">${tag(m)}</div>`
         : `<div class="cell">${tag(m)}</div>`;
       return `<div class="g ${row.kind}"${style}>${row.items.map(cell).join("")}</div>`;
-    }).join("");
+    });
   }
 
   // il testo del progetto viene diviso in due: metà sopra la galleria, metà dopo le prime immagini
   const text = p.noText ? "" : d.text.join(" ").trim();
   const sentences = text && text !== "TBA" ? text.match(/[^.!?]+[.!?]+["”’)]*\s*/g) || [text] : [];
-  const t1 = document.querySelector("[data-text1]"), t2 = document.querySelector("[data-text2]");
-  const half = t2 ? Math.ceil(sentences.length / 2) : sentences.length;   // galleria corta: tutto il testo sopra
-  t1.textContent = sentences.slice(0, half).join("").trim();
-  if (t2) t2.textContent = sentences.slice(half).join("").trim();
-  if (!t1.textContent) t1.remove();
-  if (t2 && !t2.textContent) t2.remove();
+  const hasT2 = rows.includes(TEXT2);
+  const half = hasT2 ? Math.ceil(sentences.length / 2) : sentences.length;   // galleria corta: tutto il testo sopra
+  const para = list => { const t = list.join("").trim(); return t ? `<p class="p-text">${esc(t)}</p>` : ""; };
+  const gallery = rows.map(r => (r === TEXT2 ? para(sentences.slice(half)) : r)).join("\n      ");
 
   // in fondo: progetto precedente e successivo (in giro: dopo l'ultimo torna il primo)
   const i = projects.indexOf(p), n = projects.length;
   const prev = projects[(i - 1 + n) % n], next = projects[(i + 1) % n];
-  document.querySelector(".end").outerHTML = `
+  return `
+    <ul class="facts">${facts}</ul>
+    <h1 class="p-title">${p.title || d.sub}</h1>
+    ${para(sentences.slice(0, half))}
+    <div class="gallery">
+      ${gallery}
+    </div>
     <nav class="p-nav" aria-label="Other projects">
       <a href="${prev.href}"><span>Previous</span>${prev.name}</a>
       <a href="${next.href}"><span>Next</span>${next.name}</a>
-    </nav>`;
+    </nav>
+  `;
+}
+
+// Nella pagina del progetto il contenuto è già scritto nell'HTML: qui resta solo il nome nell'header
+function initProject() {
+  const p = projects.find(x => x.slug === document.body.dataset.slug);
+  if (p) document.querySelector("[data-right]").textContent = p.name;
 }
 
 if (page === "home") initHome();

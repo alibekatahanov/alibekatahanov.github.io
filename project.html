@@ -2,38 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=202612301600">
-  <link rel="stylesheet" href="fx.css?v=202612301600">
-  <script src="fx.js?v=202612301600"></script>
+  <meta name="robots" content="noindex">
   <title>Alibek Atahanov</title>
-  <meta name="description" content="Retail, interior and exhibition design by Alibek Atahanov, from scalable store formats to site-specific concepts and bespoke furniture.">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Alibek Atahanov">
-  <meta property="og:title" content="Alibek Atahanov — Spatial Designer">
-  <meta property="og:description" content="Retail, interior and exhibition design by Alibek Atahanov, from scalable store formats to site-specific concepts and bespoke furniture.">
-  <meta property="og:image" content="https://alibekatahanov.xyz/og-image.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Alibek Atahanov — Spatial Designer">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="manifest" href="site.webmanifest">
+  <!-- Vecchio indirizzo dei progetti (project.html?p=waso): porta alla pagina nuova (waso.html) -->
+  <script>
+    var p = new URLSearchParams(location.search).get("p");
+    location.replace(p && /^[a-z0-9-]+$/.test(p) ? p + ".html" : "index.html");
+  </script>
 </head>
-<body data-page="project">
-  <main>
-    <ul class="facts"></ul>
-    <h1 class="p-title"></h1>
-    <p class="p-text" data-text1></p>
-    <div class="gallery"></div>
-    <div class="end"></div>
-  </main>
-  <script src="projects.js?v=202612301600"></script>
-  <script src="main.js?v=202612301600"></script>
-</body>
+<body><a href="index.html">Alibek Atahanov</a></body>
 </html>
