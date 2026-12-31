@@ -66,7 +66,7 @@ main {
    Testi
    ========================================================================== */
 .intro {
-  max-width: 51vw; margin: 0 auto;
+  max-width: 90vw; margin: 0 auto;
   font-size: var(--text); line-height: 1.3; text-align: center;
 }
 .more { display: block; margin-top: .6em; font-size: calc(var(--text) * .85); color: var(--grey); text-align: center; }
@@ -182,7 +182,7 @@ a.card:hover .card__img img { transform: scale(1.03); }
 .service__body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s var(--ease); }
 .service__body > div { overflow: hidden; }
 .service.is-open .service__body { grid-template-rows: 1fr; }
-.service__body p { max-width: 42vw; margin: 0 auto; font-size: var(--text); line-height: 1.3; }
+.service__body p { max-width: 90vw; margin: 0 auto; font-size: var(--text); line-height: 1.3; }
 .service__body p + p { margin-top: 1em; }
 .service__body p:last-child { padding-bottom: 2.4vw; }
 
@@ -205,6 +205,8 @@ a.card:hover .card__img img { transform: scale(1.03); }
   .header__in > :nth-child(2) { padding-top: .05em; }
 
   .intro, .p-text, .service__body p { max-width: none; padding: 0 14vw; }
+  /* gli a capo scelti da Alibek valgono da computer; sul telefono il testo va a capo da solo */
+  .intro br, .service__body p br { display: none; }
   .intro { line-height: 1.28; }
   .home-intro, .info-top { padding-top: 11.7vw; }
   .more { margin-top: 3vw; font-size: max(2vw, 11px); }
